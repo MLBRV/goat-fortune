@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>羊年好運籤筒</title>
+<meta name="description" content="搖一搖棒球好運籤筒，抽出你的羊年開春運勢！上上籤、上籤、中平籤，看看你抽到哪一支。">
+<meta name="theme-color" content="#A11D17">
+<meta property="og:type" content="website">
+<meta property="og:title" content="羊年好運籤筒">
+<meta property="og:description" content="搖一搖棒球好運籤筒，抽出你的羊年開春運勢！">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='12.5' fill='%23FFFDF6' stroke='%23D8CDB8'/%3E%3Cpath d='M7 5.5c3 2.6 3 14.4 0 17M21 5.5c-3 2.6-3 14.4 0 17' fill='none' stroke='%23C8261E' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #A11D17;
+    --bg-deep: #6E120E;
+    --text: #FBEBC4;
+    --gold: #E2B04A;
+    --gold-soft: #F5D88F;
+    --paper: #F4E1B5;
+    --ink: #2B1810;
+    --seal: #B3261E;
+    --bamboo: #C98B3A;
+    --bamboo-light: #E6B565;
+    --bamboo-dark: #8A5520;
+    --btn-text: #5A0E0B;
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #3E0E0B;
+      --bg-deep: #220605;
+      --text: #F1DDB0;
+      --paper: #E8D1A0;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #3E0E0B;
+    --bg-deep: #220605;
+    --text: #F1DDB0;
+    --paper: #E8D1A0;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    background-image: radial-gradient(circle at 50% 28%, var(--bg) 0%, var(--bg-deep) 85%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: "LXGW WenKai TC", "Noto Serif TC", "PMingLiU", "Songti TC", serif;
+    display: flex;
+    justify-content: center;
+  }
+  main {
+    width: 100%;
+    max-width: 440px;
+    padding: 36px 20px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  h1 {
+    margin: 0;
+    font-size: 2.1rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--gold-soft);
+  }
+  .sub { margin: 8px 0 0; font-size: 1.05rem; opacity: 0.85; }
+
+  .stage {
+    position: relative;
+    width: 200px;
+    height: 320px;
+    margin-top: 24px;
+    cursor: pointer;
+    transform-origin: 50% 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .stage:focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 8px; border-radius: 16px; }
+  .rim {
+    position: absolute;
+    top: 122px; left: 30px; right: 30px;
+    height: 18px;
+    border-radius: 50%;
+    background: #4A2A0E;
+    box-shadow: inset 0 3px 6px rgba(0,0,0,.5);
+    z-index: 1;
+  }
+  .stick {
+    position: absolute;
+    bottom: 20px;
+    width: 9px;
+    border-radius: 3px 3px 1px 1px;
+    background: linear-gradient(90deg, var(--bamboo), var(--bamboo-light));
+    z-index: 2;
+  }
+  .stick::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 18px;
+    border-radius: 3px 3px 0 0;
+    background: var(--seal);
+  }
+  .lucky {
+    width: 12px;
+    height: 160px;
+    left: 94px;
+    transition: transform 0.6s cubic-bezier(.2,.9,.3,1.2);
+  }
+  .lucky::before { display: none; }
+  .lucky svg {
+    position: absolute;
+    top: -14px; left: 50%;
+    width: 28px; height: 28px;
+    transform: translateX(-50%);
+  }
+  .stage.drawn .lucky { transform: translateY(-132px); }
+  .tube {
+    position: absolute;
+    bottom: 0; left: 30px; right: 30px;
+    height: 190px;
+    border-radius: 6px 6px 20px 20px;
+    background: linear-gradient(90deg, var(--bamboo-dark) 0%, var(--bamboo) 30%, var(--bamboo-light) 50%, var(--bamboo) 70%, var(--bamboo-dark) 100%);
+    box-shadow: 0 14px 24px rgba(0,0,0,.3);
+    z-index: 3;
+  }
+  .band { position: absolute; left: 0; right: 0; height: 6px; background: rgba(70,35,8,.45); }
+  .band.b1 { top: 16px; }
+  .band.b2 { bottom: 18px; }
+  .label {
+    position: absolute;
+    top: 38px; left: 50%;
+    transform: translateX(-50%);
+    writing-mode: vertical-rl;
+    padding: 12px 8px;
+    background: var(--seal);
+    border: 2px solid var(--gold);
+    color: var(--gold-soft);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+  }
+
+  .stage.shaking { animation: shake 1.1s ease-in-out; }
+  @keyframes shake {
+    0%   { transform: rotate(0); }
+    12%  { transform: rotate(-14deg) translateX(-8px); }
+    26%  { transform: rotate(12deg) translateX(8px); }
+    40%  { transform: rotate(-12deg) translateX(-6px); }
+    54%  { transform: rotate(10deg) translateX(6px); }
+    68%  { transform: rotate(-7deg) translateX(-3px); }
+    82%  { transform: rotate(4deg); }
+    100% { transform: rotate(0); }
+  }
+
+  .btn {
+    margin-top: 28px;
+    padding: 14px 44px;
+    border: none;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--btn-text);
+    font: inherit;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #9C6E1E;
+  }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #9C6E1E; }
+  .btn:focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 4px; }
+  .btn:disabled { opacity: .7; cursor: default; }
+
+  .slip {
+    margin-top: 32px;
+    width: 100%;
+    max-width: 300px;
+    padding: 22px 20px 20px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 2px solid var(--seal);
+    outline: 6px solid var(--paper);
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    transform-origin: 50% 0;
+    transform: scaleY(0);
+    opacity: 0;
+    transition: transform .45s ease-out, opacity .3s ease-out;
+  }
+  .slip.show { transform: scaleY(1); opacity: 1; }
+  .slip[hidden] { display: none; }
+  .rank { margin: 0; font-size: 2rem; font-weight: 700; color: var(--seal); letter-spacing: 0.2em; }
+  .name { margin: 2px 0 14px; font-size: 1.05rem; }
+  .poem {
+    writing-mode: vertical-rl;
+    width: fit-content;
+    max-width: 100%;
+    height: 9.8em;
+    margin: 0 auto;
+    padding: 14px 4px;
+    border-top: 1px solid rgba(179,38,30,.5);
+    border-bottom: 1px solid rgba(179,38,30,.5);
+    font-size: 1.4rem;
+    line-height: 2;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .poem span { display: block; }
+  .note { margin: 14px 0 0; font-size: 1rem; line-height: 1.7; }
+  .share { margin: 16px 0 0; font-size: .9rem; opacity: .8; }
+
+  footer { margin-top: 36px; font-size: .8rem; opacity: .6; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stage.shaking { animation: none; }
+    .lucky, .slip { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>羊年好運籤筒</h1>
+  <p class="sub">搖一搖，抽出你的開春好運</p>
+
+  <div class="stage" id="stage" role="button" tabindex="0" aria-label="搖籤">
+    <div class="rim"></div>
+    <div class="stick" style="left:52px;height:192px;transform:rotate(-6deg)"></div>
+    <div class="stick" style="left:66px;height:200px;transform:rotate(-3deg)"></div>
+    <div class="stick" style="left:80px;height:186px;transform:rotate(-1deg)"></div>
+    <div class="stick lucky" id="lucky">
+      <svg viewBox="0 0 28 28" aria-hidden="true">
+        <circle cx="14" cy="14" r="12.5" fill="#FFFDF6" stroke="#D8CDB8" stroke-width="1"/>
+        <path d="M7 5.5c3 2.6 3 14.4 0 17" fill="none" stroke="#C8261E" stroke-width="1.4" stroke-dasharray="2 1.6"/>
+        <path d="M21 5.5c-3 2.6-3 14.4 0 17" fill="none" stroke="#C8261E" stroke-width="1.4" stroke-dasharray="2 1.6"/>
+      </svg>
+    </div>
+    <div class="stick" style="left:110px;height:196px;transform:rotate(2deg)"></div>
+    <div class="stick" style="left:124px;height:188px;transform:rotate(4deg)"></div>
+    <div class="stick" style="left:138px;height:198px;transform:rotate(7deg)"></div>
+    <div class="tube">
+      <div class="band b1"></div>
+      <div class="label">好運籤</div>
+      <div class="band b2"></div>
+    </div>
+  </div>
+
+  <button class="btn" id="drawBtn" type="button">搖籤</button>
+
+  <section class="slip" id="slip" aria-live="polite" hidden>
+    <p class="rank" id="rank"></p>
+    <p class="name" id="name"></p>
+    <div class="poem" id="poem"></div>
+    <p class="note" id="note"></p>
+    <p class="share">截圖分享你的籤，一起開春好運！</p>
+  </section>
+
+  <footer>籤詩僅供娛樂，祝你新年快樂、好運連連</footer>
+</main>
+
+<script>
+  const fortunes = [
+    {
+      rank: "上上籤", name: "再見全壘打",
+      items: [
+        { poem: ["九局逆轉一棒揮", "滿場歡呼喜相隨", "財源滾滾如安打", "羊年好運步步追"], note: "大吉。逆轉的機會就在眼前，勇敢揮棒。" },
+        { poem: ["滿壘開轟震全場", "四分入帳福滿堂", "事業如球飛天外", "一年到頭都主場"], note: "大吉。財運、事業一次大豐收，福氣滿堂。" },
+        { poem: ["完全比賽零失分", "心想事成每一輪", "貴人防守無漏洞", "金羊送福到家門"], note: "大吉。凡事順心，身邊總有貴人補位。" }
+      ]
+    },
+    {
+      rank: "上籤", name: "二壘安打",
+      items: [
+        { poem: ["二壘長打穩前進", "機會就在得點圈", "一步一步往前跑", "好事很快就上門"], note: "吉。機會已到得點圈，穩穩前進就能得分。" },
+        { poem: ["好球帶裡看得清", "揮棒時機剛剛好", "安打連發人氣旺", "今年手感正發燙"], note: "吉。狀態正好，看準時機出手準沒錯。" },
+        { poem: ["盜壘成功快一步", "搶得先機占上風", "努力奔跑有回報", "春風得意好運來"], note: "吉。比別人早一步行動，就能搶得先機。" }
+      ]
+    },
+    {
+      rank: "中平籤", name: "四壞保送",
+      items: [
+        { poem: ["四壞保送也上壘", "慢慢來也有機會", "耐心等待好球來", "下一棒換你發光"], note: "平。不必硬拚，耐心等待，機會自然到來。" },
+        { poem: ["犧牲觸擊送隊友", "付出總會被看見", "今年先蹲後再跳", "好運就在下一局"], note: "平。默默付出會被看見，好運在下一局。" },
+        { poem: ["雨天暫停別心急", "養精蓄銳待天晴", "休息是為走更遠", "復賽之時再出擊"], note: "平。先休息充電，復賽時再全力出擊。" }
+      ]
+    }
+  ];
+
+  const stage = document.getElementById("stage");
+  const btn = document.getElementById("drawBtn");
+  const slip = document.getElementById("slip");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let busy = false;
+
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  function draw() {
+    if (busy) return;
+    busy = true;
+    btn.disabled = true;
+    slip.classList.remove("show");
+    stage.classList.remove("drawn");
+
+    setTimeout(() => {
+      slip.hidden = true;
+      stage.classList.add("shaking");
+    }, reduce ? 0 : 200);
+
+    setTimeout(() => {
+      stage.classList.remove("shaking");
+      stage.classList.add("drawn");
+    }, reduce ? 50 : 1300);
+
+    setTimeout(() => {
+      const type = pick(fortunes);
+      const item = pick(type.items);
+      document.getElementById("rank").textContent = type.rank;
+      document.getElementById("name").textContent = "· " + type.name + " ·";
+      const poem = document.getElementById("poem");
+      poem.replaceChildren(...item.poem.map(l => { const s = document.createElement("span"); s.textContent = l; return s; }));
+      document.getElementById("note").textContent = item.note;
+      slip.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => slip.classList.add("show")));
+      btn.textContent = "再抽一次";
+      btn.disabled = false;
+      busy = false;
+    }, reduce ? 100 : 2000);
+  }
+
+  btn.addEventListener("click", draw);
+  stage.addEventListener("click", draw);
+  stage.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); draw(); }
+  });
+</script>
+</body>
+</html>
